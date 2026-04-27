@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATMTrader — Paid Media Ecosystem Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #FFFFFF;
+    --surface-alt: #F7F7F4;
+    --surface-card: #FFFFFF;
+    --border: #D9D7D1;
+    --teal: #1D99A3;
+    --teal-deep: #157982;
+    --teal-subtle: rgba(29,153,163,0.10);
+    --gold: #CCBC26;
+    --gold-subtle: rgba(204,188,38,0.14);
+    --text-primary: #3A3939;
+    --text-secondary: #5B5959;
+    --text-muted: #7A7772;
+    --charcoal: #3A3939;
+    --danger: #C55B4E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBFBF8 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 200px;
+    background: radial-gradient(ellipse, rgba(29,153,163,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(58,57,57,0.08);
+  }
+  .brand-icon svg { width: 20px; height: 20px; }
+  .brand-name {
+    font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+    font-size: 24px;
+    color: var(--text-primary);
+    letter-spacing: 0.9px;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 1.05;
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .header-sub {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .header-meta {
+    margin-top: 20px;
+    display: inline-flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); display: inline-block; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 10px 24px rgba(58,57,57,0.05);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .stat-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(58,57,57,0.04);
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .stat-value { font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif; font-size: 32px; letter-spacing: 0.6px; color: var(--text-primary); }
+  .stat-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+  .stat-change { font-size: 12px; color: var(--teal); margin-top: 4px; }
+
+  /* ── PROBLEM ── */
+  .problem-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .problem-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--danger);
+    border-radius: 8px;
+  }
+  .problem-icon { color: var(--danger); font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+  .problem-text { font-size: 14px; color: var(--text-secondary); }
+  .problem-text strong { color: var(--text-primary); display: block; margin-bottom: 2px; }
+
+  /* ── ECOSYSTEM FLOW ── */
+  .ecosystem-wrap { margin-top: 8px; }
+  .flow-diagram {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 28px;
+    overflow-x: auto;
+    box-shadow: 0 10px 24px rgba(58,57,57,0.05);
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+  .flow-node {
+    flex-shrink: 0;
+    text-align: center;
+    width: 130px;
+  }
+  .flow-node-box {
+    border-radius: 10px;
+    padding: 14px 10px;
+    margin-bottom: 8px;
+  }
+  .node-meta { background: var(--teal-subtle); border: 1px solid rgba(29,153,163,0.28); }
+  .node-google { background: var(--gold-subtle); border: 1px solid rgba(204,188,38,0.35); }
+  .node-site { background: #FAFAF8; border: 1px solid rgba(58,57,57,0.12); }
+  .node-convert { background: rgba(29,153,163,0.16); border: 1px solid rgba(29,153,163,0.45); }
+  .flow-node-icon { font-size: 22px; margin-bottom: 4px; }
+  .flow-node-title { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .flow-node-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .flow-arrow {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    color: rgba(58,57,57,0.4);
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+  .flow-legend {
+    margin-top: 24px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .flow-loop-note {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: var(--teal-subtle);
+    border: 1px solid rgba(29,153,163,0.2);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  .flow-loop-note strong { color: var(--teal); }
+
+  /* ── LAYERS ── */
+  .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+  .layer-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(58,57,57,0.05);
+  }
+  .layer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .layer-google::before { background: var(--gold); }
+  .layer-meta::before { background: var(--teal); }
+  .layer-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .badge-google { background: var(--gold-subtle); color: #8A7D14; border: 1px solid rgba(204,188,38,0.3); }
+  .badge-meta { background: var(--teal-subtle); color: var(--teal); border: 1px solid rgba(29,153,163,0.24); }
+  .layer-title { font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif; font-size: 24px; letter-spacing: 0.6px; margin-bottom: 16px; }
+  .layer-items { display: flex; flex-direction: column; gap: 10px; }
+  .layer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .layer-item-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); margin-top: 7px; flex-shrink: 0; }
+  .layer-item strong { color: var(--text-primary); }
+
+  /* ── NEXT STEPS ── */
+  .steps-list { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(58,57,57,0.04);
+  }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gold-subtle);
+    border: 1px solid rgba(204,188,38,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    color: #8A7D14;
+    flex-shrink: 0;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-weight: 600; color: var(--text-primary); font-size: 14px; margin-bottom: 2px; }
+  .step-desc { font-size: 13px; color: var(--text-secondary); }
+
+  /* ── CREATIVE BRIEF ── */
+  .ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+
+  .ad-brief {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(58,57,57,0.05);
+  }
+  .ad-brief-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ad-brief-title { font-weight: 600; font-size: 14px; }
+  .ad-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--gold-subtle);
+    color: #8A7D14;
+    border: 1px solid rgba(204,188,38,0.24);
+  }
+
+  /* SVG Mockup */
+  .ad-mockup { padding: 20px; }
+  .ad-mockup svg { width: 100%; border-radius: 8px; }
+
+  .ad-specs { padding: 16px 20px; border-top: 1px solid var(--border); }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(58,57,57,0.10);
+    font-size: 12px;
+    gap: 12px;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { color: var(--text-muted); flex-shrink: 0; width: 90px; }
+  .spec-val { color: var(--text-secondary); text-align: right; }
+  .spec-val strong { color: var(--text-primary); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+  }
+  .footer p { font-size: 12px; color: var(--text-muted); }
+  .footer strong { color: var(--text-secondary); }
+
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .layer-grid { grid-template-columns: 1fr; }
+    .ad-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 28px; }
+    .flow-row { gap: 0; }
+    .flow-node { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="container">
+    <div class="brand-mark">
+      <div class="brand-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="16" height="12" rx="2" stroke="#1D99A3" stroke-width="1.5"/>
+          <path d="M6 10h8M10 7v6" stroke="#1D99A3" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">ATMTrader</span>
+    </div>
+    <h1>Paid Media <em>Ecosystem</em> Strategy</h1>
+    <p class="header-sub">Google Search + Meta Ads — ATMTrader.com</p>
+    <div class="header-meta">
+      <span><span class="dot"></span> Prepared for Duan</span>
+      <span><span class="dot"></span> April 2026</span>
+      <span><span class="dot"></span> Internal Strategy</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: CURRENT STATE -->
+<section>
+  <div class="container">
+    <p class="section-label">01 — Current State</p>
+    <h2 class="section-title">Where We Are Today</h2>
+    <div class="card-grid">
+      <div class="stat-card">
+        <div class="stat-label">Google Budget</div>
+        <div class="stat-value">$10<span style="font-size:16px;color:var(--text-secondary)">/day</span></div>
+        <div class="stat-sub">1 Campaign · 1 Ad Group</div>
+        <div class="stat-sub" style="color:#E55C5C;margin-top:4px;">Pageview objective</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Conv. Rate</div>
+        <div class="stat-value">1.1<span style="font-size:16px;color:var(--text-secondary)">x%</span></div>
+        <div class="stat-sub">Up from 0.9%</div>
+        <div class="stat-change">↑ Improving since Jan 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Organic Traffic</div>
+        <div class="stat-value">~9K<span style="font-size:16px;color:var(--text-secondary)">+</span></div>
+        <div class="stat-sub">Sessions/month</div>
+        <div class="stat-sub" style="margin-top:4px;">Hovering 9K–10K</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: THE PROBLEM -->
+<section>
+  <div class="container">
+    <p class="section-label">02 — The Problem</p>
+    <h2 class="section-title">What's Holding Us Back</h2>
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-icon">✕</div>
+        <div class="problem-text">
+          <strong>Google only captures existing demand</strong>
+          People who already know ATMTrader or are actively searching. No mechanism to create new demand or reach operators who haven't heard of us yet.
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">✕</div>
+        <div class="problem-text">
+          <strong>No re-engagement layer for lost visitors</strong>
+          ~9K monthly visitors with no way to bring back those who didn't convert. That's a significant untapped retargeting pool.
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">✕</div>
+        <div class="problem-text">
+          <strong>Pageview as conversion goal sends wrong signal</strong>
+          Google is currently optimizing for cheap clicks, not valuable buyers. The algorithm has no understanding of what a quality visit looks like.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: ECOSYSTEM FLOW -->
+<section>
+  <div class="container">
+    <p class="section-label">03 — Ecosystem</p>
+    <h2 class="section-title">How the Channels Work Together</h2>
+    <div class="ecosystem-wrap">
+      <div class="flow-diagram">
+        <div class="flow-row">
+          <div class="flow-node">
+            <div class="flow-node-box node-meta">
+              <div class="flow-node-icon">📱</div>
+              <div class="flow-node-title">Meta ASC</div>
+              <div class="flow-node-sub">Cold Prospecting</div>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="flow-node-box node-site">
+              <div class="flow-node-icon">🌐</div>
+              <div class="flow-node-title">ATMTrader.com</div>
+              <div class="flow-node-sub">The Hub</div>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="flow-node-box node-convert">
+              <div class="flow-node-icon">✓</div>
+              <div class="flow-node-title">Purchase</div>
+              <div class="flow-node-sub">Conversion</div>
+            </div>
+          </div>
+          <div class="flow-arrow">↩</div>
+          <div class="flow-node">
+            <div class="flow-node-box node-google">
+              <div class="flow-node-icon">🔍</div>
+              <div class="flow-node-title">Google Search</div>
+              <div class="flow-node-sub">Brand + Non-Brand</div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-loop-note">
+          <strong>Retargeting Loop:</strong> Visitors who don't convert are re-engaged via Meta ASC's internal audience split — bringing them back to complete their purchase.
+        </div>
+        <div class="flow-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Meta creates new demand</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Google captures active intent</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#6B7FBB"></span>Meta retargeting re-engages lost visitors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4+5: LAYERS -->
+<section>
+  <div class="container">
+    <p class="section-label">04 — Channel Strategy</p>
+    <h2 class="section-title">Layer 1 + Layer 2</h2>
+    <div class="layer-grid">
+      <div class="layer-card layer-google">
+        <div class="layer-badge badge-google">Layer 1 — Google Search</div>
+        <div class="layer-title">Fix the Foundation</div>
+        <div class="layer-items">
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>2 Ad Groups:</strong> Brand keywords separated from Non-Brand. Cleaner intent signals, better budget efficiency.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Conversion Goal:</strong> Switch from Pageview → Purchase. Google needs to optimize for buyers, not browsers.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Budget:</strong> $10/day (existing). Stays as-is while we build campaign quality.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Non-Brand focus:</strong> High-intent terms — "buy ATM machine", "ATM parts supplier", "ATM repair service".</div>
+          </div>
+        </div>
+      </div>
+      <div class="layer-card layer-meta">
+        <div class="layer-badge badge-meta">Layer 2 — Meta Ads</div>
+        <div class="layer-title">Incremental Demand</div>
+        <div class="layer-items">
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Campaign Type:</strong> Advantage+ Shopping Campaign (ASC) — Meta's most efficient structure for e-commerce.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Objective:</strong> Purchase — committed from day one. Consistent signal for Meta's algorithm.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Audience:</strong> Advantage+ Audience — let Meta find business owner and operator profiles.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Placement:</strong> Automatic across Facebook, Instagram, Audience Network.</div>
+          </div>
+          <div class="layer-item">
+            <div class="layer-item-dot"></div>
+            <div><strong>Budget:</strong> TBD — to be confirmed with client.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: NEXT STEPS -->
+<section>
+  <div class="container">
+    <p class="section-label">05 — Next Steps</p>
+    <h2 class="section-title">Action Items in Order</h2>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Confirm Meta Pixel + Purchase Event</div>
+          <div class="step-desc">Verify pixel is installed on ATMTrader.com and Purchase event is firing correctly on the order confirmation page. This is a prerequisite for Meta ASC.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Split Google into 2 Ad Groups</div>
+          <div class="step-desc">Separate Brand and Non-Brand within the existing campaign. No budget change needed — just structural cleanup for cleaner intent signals.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Switch Google Conversion Goal to Purchase</div>
+          <div class="step-desc">Update the campaign conversion objective from Pageview to Purchase. If purchase volume is low in first 2 weeks, add Add to Cart as a secondary conversion signal.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Launch Meta ASC Campaign</div>
+          <div class="step-desc">Set up Advantage+ Shopping Campaign with Purchase objective. Confirm budget with client before launch. Use Ad 1 and Ad 2 from creative brief as initial creatives.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Monitor + Evaluate After 2 Weeks</div>
+          <div class="step-desc">Review Google Purchase conversion volume. If Meta learning phase is stuck, assess whether Add to Cart should replace Purchase as primary event on Meta.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: CREATIVE BRIEF -->
+<section>
+  <div class="container">
+    <p class="section-label">06 — Creative Brief</p>
+    <h2 class="section-title">Meta Static Ads</h2>
+    <div class="ad-grid">
+
+      <!-- AD 1 -->
+      <div class="ad-brief">
+        <div class="ad-brief-header">
+          <span class="ad-brief-title">Ad 1 — "Since 1996"</span>
+          <span class="ad-tag">Credibility</span>
+        </div>
+        <div class="ad-mockup">
+          <!-- 4:5 SVG mockup for Ad 1 -->
+          <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="shadow1" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3A3939" flood-opacity="0.16"/>
+              </filter>
+              <filter id="shadow2" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#3A3939" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+
+            <!-- Background -->
+            <rect width="400" height="500" fill="#FFFFFF"/>
+
+            <!-- Top Bar: Logo + Badge -->
+            <text x="24" y="42" font-family="Bebas Neue, Arial Narrow, Arial, sans-serif" font-size="22" letter-spacing="1" fill="#3A3939">ATMTrader</text>
+
+            <!-- Badge: In-House Repair -->
+            <rect x="258" y="22" width="120" height="28" rx="5" fill="#FFFBE6" stroke="#E3D774" stroke-width="1"/>
+            <text x="318" y="40" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1D99A3" text-anchor="middle">In-House Repair</text>
+
+            <!-- Hero ATM: Nautilus Hyosung Halo II (stylized) -->
+            <g filter="url(#shadow1)">
+              <!-- ATM body -->
+              <rect x="110" y="80" width="180" height="280" rx="14" fill="#3A3A3A"/>
+              <!-- Screen -->
+              <rect x="125" y="100" width="150" height="110" rx="6" fill="#1A1A2E"/>
+              <rect x="128" y="103" width="144" height="104" rx="4" fill="#0D1B2A"/>
+              <!-- Screen UI lines -->
+              <rect x="140" y="118" width="80" height="6" rx="3" fill="#1D99A3" opacity="0.8"/>
+              <rect x="140" y="130" width="60" height="4" rx="2" fill="#FAFAF7" opacity="0.3"/>
+              <rect x="140" y="140" width="70" height="4" rx="2" fill="#FAFAF7" opacity="0.2"/>
+              <rect x="140" y="150" width="50" height="4" rx="2" fill="#FAFAF7" opacity="0.15"/>
+              <!-- Keypad area -->
+              <rect x="135" y="225" width="130" height="80" rx="6" fill="#2A2A2A"/>
+              <rect x="145" y="235" width="28" height="18" rx="3" fill="#404040"/>
+              <rect x="181" y="235" width="28" height="18" rx="3" fill="#404040"/>
+              <rect x="217" y="235" width="28" height="18" rx="3" fill="#404040"/>
+              <rect x="145" y="259" width="28" height="18" rx="3" fill="#404040"/>
+              <rect x="181" y="259" width="28" height="18" rx="3" fill="#CCBC26" opacity="0.75"/>
+              <rect x="217" y="259" width="28" height="18" rx="3" fill="#404040"/>
+              <!-- Card slot -->
+              <rect x="145" y="320" width="110" height="8" rx="4" fill="#555"/>
+              <!-- Cash slot -->
+              <rect x="155" y="340" width="90" height="5" rx="2" fill="#444"/>
+              <!-- Branding stripe -->
+              <rect x="110" y="358" width="180" height="2" fill="#1D99A3" opacity="0.55"/>
+            </g>
+
+            <!-- Lower Left: Genmega Onyx B5 Keypad Kit (stylized, smaller) -->
+            <g filter="url(#shadow2)" transform="translate(18, 300)">
+              <rect x="0" y="0" width="90" height="110" rx="10" fill="#2A2A2A"/>
+              <rect x="8" y="10" width="74" height="50" rx="4" fill="#1A1A2E"/>
+              <rect x="12" y="14" width="66" height="42" rx="2" fill="#0D1B2A"/>
+              <rect x="18" y="70" width="18" height="12" rx="2" fill="#3A3A3A"/>
+              <rect x="40" y="70" width="18" height="12" rx="2" fill="#3A3A3A"/>
+              <rect x="62" y="70" width="18" height="12" rx="2" fill="#CCBC26" opacity="0.7"/>
+              <rect x="18" y="87" width="18" height="12" rx="2" fill="#3A3A3A"/>
+              <rect x="40" y="87" width="18" height="12" rx="2" fill="#3A3A3A"/>
+              <rect x="62" y="87" width="18" height="12" rx="2" fill="#3A3A3A"/>
+            </g>
+
+            <!-- Lower Right: Xcellerate Wireless 4G Modem (stylized, smaller) -->
+            <g filter="url(#shadow2)" transform="translate(292, 310)">
+              <rect x="0" y="0" width="85" height="95" rx="10" fill="#1C1C2E"/>
+              <circle cx="42" cy="35" r="22" fill="#0F4F58" stroke="#1D99A3" stroke-width="1.5" opacity="0.85"/>
+              <!-- Wifi arcs -->
+              <path d="M 28 35 Q 42 22 56 35" stroke="#1D99A3" stroke-width="2" fill="none" opacity="0.8"/>
+              <path d="M 33 35 Q 42 27 51 35" stroke="#CCBC26" stroke-width="1.5" fill="none" opacity="0.7"/>
+              <circle cx="42" cy="35" r="3" fill="#CCBC26"/>
+              <!-- Antenna -->
+              <rect x="38" y="5" width="8" height="14" rx="2" fill="#2A2A2A"/>
+              <!-- Ports -->
+              <rect x="10" y="70" width="12" height="8" rx="2" fill="#2A2A2A"/>
+              <rect x="28" y="70" width="12" height="8" rx="2" fill="#2A2A2A"/>
+              <rect x="46" y="70" width="12" height="8" rx="2" fill="#1D99A3" opacity="0.5"/>
+            </g>
+
+            <!-- Headline + Subline -->
+            <text x="24" y="446" font-family="Bebas Neue, Arial Narrow, Arial, sans-serif" font-size="34" letter-spacing="0.8" fill="#3A3939">Since 1996</text>
+            <text x="24" y="470" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#3A3939">ATMs, Parts, Wireless, Repair</text>
+
+            <!-- Bottom line accent -->
+            <rect x="24" y="484" width="40" height="2" rx="1" fill="#3A3939" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="ad-specs">
+          <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val"><strong>4:5</strong> + 1:1 export</span></div>
+          <div class="spec-row"><span class="spec-key">Background</span><span class="spec-val">White <strong>#FFFFFF</strong></span></div>
+          <div class="spec-row"><span class="spec-key">Badge</span><span class="spec-val"><strong>In-House Repair</strong> — top right</span></div>
+          <div class="spec-row"><span class="spec-key">Hero</span><span class="spec-val">Nautilus Hyosung Halo II — center-right large</span></div>
+          <div class="spec-row"><span class="spec-key">Secondary</span><span class="spec-val">Onyx B5 lower left · Xcellerate lower right</span></div>
+          <div class="spec-row"><span class="spec-key">Headline</span><span class="spec-val"><strong>"Since 1996"</strong> — #3A3939</span></div>
+          <div class="spec-row"><span class="spec-key">Subline</span><span class="spec-val">ATMs, Parts, Wireless, Repair — #3A3939</span></div>
+        </div>
+      </div>
+
+      <!-- AD 2 -->
+      <div class="ad-brief">
+        <div class="ad-brief-header">
+          <span class="ad-brief-title">Ad 2 — "One Place"</span>
+          <span class="ad-tag">Utility</span>
+        </div>
+        <div class="ad-mockup">
+          <!-- 4:5 SVG mockup for Ad 2 — different composition -->
+          <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="shadow3" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3A3939" flood-opacity="0.16"/>
+              </filter>
+              <filter id="shadow4" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#3A3939" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+
+            <!-- Background -->
+            <rect width="400" height="500" fill="#FFFFFF"/>
+
+            <!-- Subtle grid texture -->
+            <line x1="0" y1="100" x2="400" y2="100" stroke="#D9D7D1" stroke-width="0.5" opacity="0.4"/>
+            <line x1="0" y1="400" x2="400" y2="400" stroke="#D9D7D1" stroke-width="0.5" opacity="0.4"/>
+
+            <!-- Top Bar: Logo + Badge -->
+            <text x="24" y="42" font-family="Bebas Neue, Arial Narrow, Arial, sans-serif" font-size="22" letter-spacing="1" fill="#3A3939">ATMTrader</text>
+
+            <!-- Badge: Real Human Support -->
+            <rect x="240" y="22" width="140" height="28" rx="5" fill="#FFFBE6" stroke="#E3D774" stroke-width="1"/>
+            <text x="310" y="40" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1D99A3" text-anchor="middle">Real Human Support</text>
+
+            <!-- Hero: Nautilus Hyosung Halo II — centered, slightly larger -->
+            <g filter="url(#shadow3)" transform="translate(95, 68)">
+              <rect x="0" y="0" width="210" height="310" rx="16" fill="#3A3A3A"/>
+              <rect x="14" y="18" width="182" height="130" rx="6" fill="#1A1A2E"/>
+              <rect x="17" y="21" width="176" height="124" rx="4" fill="#0D1B2A"/>
+              <!-- Screen UI -->
+              <rect x="30" y="40" width="100" height="7" rx="3" fill="#1D99A3" opacity="0.9"/>
+              <rect x="30" y="55" width="76" height="5" rx="2" fill="#FAFAF7" opacity="0.3"/>
+              <rect x="30" y="67" width="90" height="5" rx="2" fill="#FAFAF7" opacity="0.2"/>
+              <rect x="30" y="79" width="60" height="5" rx="2" fill="#FAFAF7" opacity="0.15"/>
+              <!-- Keypad -->
+              <rect x="20" y="168" width="170" height="100" rx="6" fill="#2A2A2A"/>
+              <rect x="32" y="178" width="36" height="22" rx="3" fill="#404040"/>
+              <rect x="75" y="178" width="36" height="22" rx="3" fill="#404040"/>
+              <rect x="118" y="178" width="36" height="22" rx="3" fill="#404040"/>
+              <rect x="32" y="206" width="36" height="22" rx="3" fill="#404040"/>
+              <rect x="75" y="206" width="36" height="22" rx="3" fill="#CCBC26" opacity="0.75"/>
+              <rect x="118" y="206" width="36" height="22" rx="3" fill="#404040"/>
+              <!-- Card slot -->
+              <rect x="30" y="285" width="140" height="9" rx="4" fill="#555"/>
+              <!-- Cash slot -->
+              <rect x="45" y="298" width="120" height="6" rx="3" fill="#444"/>
+            </g>
+
+            <!-- Lower Left: Onyx B5 — smaller, more background -->
+            <g filter="url(#shadow4)" transform="translate(12, 316)" opacity="0.75">
+              <rect x="0" y="0" width="78" height="96" rx="8" fill="#2A2A2A"/>
+              <rect x="7" y="8" width="64" height="44" rx="4" fill="#1A1A2E"/>
+              <rect x="14" y="60" width="14" height="10" rx="2" fill="#3A3A3A"/>
+              <rect x="32" y="60" width="14" height="10" rx="2" fill="#3A3A3A"/>
+              <rect x="50" y="60" width="14" height="10" rx="2" fill="#CCBC26" opacity="0.7"/>
+              <rect x="14" y="76" width="14" height="10" rx="2" fill="#3A3A3A"/>
+              <rect x="32" y="76" width="14" height="10" rx="2" fill="#3A3A3A"/>
+              <rect x="50" y="76" width="14" height="10" rx="2" fill="#3A3A3A"/>
+            </g>
+
+            <!-- Lower Right: Xcellerate — larger, featured -->
+            <g filter="url(#shadow4)" transform="translate(290, 295)">
+              <rect x="0" y="0" width="100" height="118" rx="12" fill="#1C1C2E"/>
+              <circle cx="50" cy="44" r="28" fill="#0F4F58" stroke="#1D99A3" stroke-width="2" opacity="0.9"/>
+              <path d="M 32 44 Q 50 26 68 44" stroke="#1D99A3" stroke-width="2.5" fill="none" opacity="0.9"/>
+              <path d="M 38 44 Q 50 32 62 44" stroke="#CCBC26" stroke-width="2" fill="none" opacity="0.75"/>
+              <circle cx="50" cy="44" r="4" fill="#CCBC26"/>
+              <rect x="44" y="6" width="12" height="18" rx="3" fill="#2A2A2A"/>
+              <text x="50" y="94" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#1D99A3" text-anchor="middle" opacity="0.85">4G LTE</text>
+              <rect x="12" y="100" width="14" height="9" rx="2" fill="#2A2A2A"/>
+              <rect x="30" y="100" width="14" height="9" rx="2" fill="#2A2A2A"/>
+              <rect x="48" y="100" width="14" height="9" rx="2" fill="#1D99A3" opacity="0.55"/>
+            </g>
+
+            <!-- Headline + Subline — stacked bottom -->
+            <text x="24" y="436" font-family="Bebas Neue, Arial Narrow, Arial, sans-serif" font-size="24" letter-spacing="0.7" fill="#3A3939">Everything Your ATM Needs.</text>
+            <text x="24" y="460" font-family="Bebas Neue, Arial Narrow, Arial, sans-serif" font-size="24" letter-spacing="0.7" fill="#3A3939">One Place.</text>
+            <text x="24" y="480" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#3A3939">Real support behind every order.</text>
+
+            <!-- Accent line -->
+            <rect x="24" y="490" width="40" height="2" rx="1" fill="#3A3939" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="ad-specs">
+          <div class="spec-row"><span class="spec-key">Format</span><span class="spec-val"><strong>4:5</strong> + 1:1 export</span></div>
+          <div class="spec-row"><span class="spec-key">Background</span><span class="spec-val">White <strong>#FFFFFF</strong></span></div>
+          <div class="spec-row"><span class="spec-key">Badge</span><span class="spec-val"><strong>Real Human Support</strong> — top right</span></div>
+          <div class="spec-row"><span class="spec-key">Hero</span><span class="spec-val">Nautilus Hyosung Halo II — centered, larger</span></div>
+          <div class="spec-row"><span class="spec-key">Secondary</span><span class="spec-val">Xcellerate elevated lower right · Onyx B5 smaller, bg left</span></div>
+          <div class="spec-row"><span class="spec-key">Headline</span><span class="spec-val"><strong>"Everything Your ATM Needs. One Place."</strong> — #3A3939</span></div>
+          <div class="spec-row"><span class="spec-key">Subline</span><span class="spec-val">Real support behind every order. — #3A3939</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="container">
+    <p><strong>ATMTrader.com</strong> — Paid Media Ecosystem Strategy · April 2026</p>
+    <p style="margin-top:6px;">By NationalLink · Glendora, CA · (855) 286-2286</p>
+  </div>
+</div>
+
+</body>
+</html>
